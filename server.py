@@ -663,7 +663,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/responsive.css": ("responsive.css", "text/css")}
         if path in assets:
             filename, mime = assets[path]
-            return self.send_bytes(200, (ROOT / filename).read_bytes(), mime + "; charset=utf-8")
+            return self.send_bytes(200, (ROOT / "web" / filename).read_bytes(), mime + "; charset=utf-8")
         self.json(404, {"error": "Not found."})
 
     def do_POST(self):

@@ -63,7 +63,7 @@ def validate_output(path):
 
 
 def source_text(filename):
-    path = ROOT / filename
+    path = ROOT / ('documentation' if filename.endswith('.md') else 'web') / filename
     if path.is_symlink():
         raise ValueError('Presentation source assets must be ordinary workspace files.')
     return path.read_text(encoding='utf-8')

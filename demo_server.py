@@ -125,7 +125,7 @@ class DemoHandler(Handler):
                   '/demo.js': ('demo.js', 'text/javascript'), '/demo.css': ('demo.css', 'text/css')}
         if path in assets:
             name, mime = assets[path]
-            return self.send_bytes(200, (ROOT / name).read_bytes(), mime + '; charset=utf-8')
+            return self.send_bytes(200, (ROOT / "web" / name).read_bytes(), mime + '; charset=utf-8')
         downloads = {'/demo-download/observations.csv': ('observations.csv', 'text/csv'),
                      '/demo-download/dataset.json': ('dataset.json', 'application/json'),
                      '/demo-download/codebook.md': ('CODEBOOK.md', 'text/plain')}
@@ -136,7 +136,7 @@ class DemoHandler(Handler):
                 return self.send_bytes(200, target.read_bytes(), mime + '; charset=utf-8')
             return self.json(404, {'error': 'Generate the dataset exports first.'})
         if path in ('/', '/index.html'):
-            html = (ROOT / 'index.html').read_text(encoding='utf-8')
+            html = (ROOT / 'web' / 'index.html').read_text(encoding='utf-8')
             banner = ('<div class="synthetic-banner"><strong>SYNTHETIC DEMO · READ ONLY</strong>'
                       '<span>Fictional community posts. Official source snapshots are labelled separately.</span>'
                       '<a href="/demo-data">Explore the dataset ↗</a>'

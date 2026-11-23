@@ -16,7 +16,7 @@ from unittest.mock import patch
 from playwright.sync_api import sync_playwright, expect
 from PIL import Image
 from server import create_server, process_next
-from test_server import analysis
+from tests.test_server import analysis
 import official_data
 import accounts
 from manage import export_records
