@@ -36,13 +36,13 @@ The `docs/` directory is a standalone, read-only presentation for GitHub Pages. 
 The demonstration includes **240 fictional observations**, **30 fictional accounts**, **48 guest contributions**, five communities, six activities, six pollution categories and a 60-day reporting period. It covers positive experiences, uncertain evidence, repeated concerns, duplicate images, missing dates, low-resolution images, imprecise locations, pending/failed analysis, review decisions and account-only points. The synthetic dataset and visual placeholders are scripted; they are not live AI results, real pollution reports, or evidence of model accuracy or government cost savings.
 
 ```powershell
-python seed_demo.py
-python demo_server.py
-python build_presentation.py --out docs
+python -m demo.seed_demo
+python -m demo.demo_server
+python -m demo.build_presentation --out docs
 python -m unittest tests.test_demo -v
 ```
 
-The local demonstration is at **http://localhost:8001/demo-data**; its separate database is `data/demo/wainet-demo.sqlite3`. `seed_demo.py` also writes `observations.csv`, `dataset.json`, `summary.json` and `CODEBOOK.md` in that directory. Re-running it preserves the generated records without duplication and refuses unmarked databases or production paths. Synthetic records are blocked from live AI processing and from the normal government/licensed export. See [PRESENTATION.md](PRESENTATION.md) for publishing and presentation steps.
+The local demonstration is at **http://localhost:8001/demo-data**; its separate database is `data/demo/wainet-demo.sqlite3`. `demo/seed_demo.py` also writes `observations.csv`, `dataset.json`, `summary.json` and `CODEBOOK.md` in that directory. Re-running it preserves the generated records without duplication and refuses unmarked databases or production paths. Synthetic records are blocked from live AI processing and from the normal government/licensed export. See [PRESENTATION.md](PRESENTATION.md) for publishing and presentation steps.
 
 The public analysis walkthrough reads precomputed examples and does not call a model or change a database. The full local backend implements real multimodal API calls after a key is configured. GitHub Pages hosts the static presentation; the working account/upload backend requires separate server hosting.
 
@@ -52,7 +52,7 @@ The map offers 20 coastal communities. Regional zoom shows five main labels and 
 
 Map source buttons separate community signals, Greater Wellington water-sampling stations and GeoNet earthquake points. Community colours use the past 30 days: red for repeated reviewed concerns, orange for evidence needing review, green for eligible positive observations, and grey for insufficient evidence. They are not swimming ratings. Water markers describe sample age (blue within seven days, grey older/unavailable); GeoNet markers describe event age (orange within seven days, grey 8–30 days). An earthquake point opens the nearest coastal community without claiming that community was affected.
 
-Each community has two views: **Community** for photos and words, and **Official data** for dated samples and nearby earthquakes. Real water values come from the council's public Hilltop service, with LAWA links for swimming advice. The GeoNet feed is limited; it is not a tsunami warning service. Source failures retain dated cached records rather than manufacturing results. Refresh the separate public snapshot with `python official_data.py --refresh-snapshot`, then rebuild the presentation. See [SOURCES.md](SOURCES.md) for provenance and attribution.
+Each community has two views: **Community** for photos and words, and **Official data** for dated samples and nearby earthquakes. Real water values come from the council's public Hilltop service, with LAWA links for swimming advice. The GeoNet feed is limited; it is not a tsunami warning service. Source failures retain dated cached records rather than manufacturing results. Refresh the separate public snapshot with `python -m wainet.official_data --refresh-snapshot`, then rebuild the presentation. See [SOURCES.md](SOURCES.md) for provenance and attribution.
 
 ## Accounts and guest uploads
 
@@ -114,10 +114,10 @@ Downloadable community summaries are explicitly **unverified community signals**
 The local command-line workflow keeps approval out of the public upload API:
 
 ```powershell
-python manage.py queue
-python manage.py review RECORD_ID --decision approved --reviewer "Reviewer name" --note "Checked photo, stated date, community, classification and uncertainties."
-python manage.py review RECORD_ID --decision rejected --reviewer "Reviewer name" --note "Location is inconsistent; a corrected observation is needed."
-python manage.py export --out data/reviewed-observations.json
+python -m wainet.manage queue
+python -m wainet.manage review RECORD_ID --decision approved --reviewer "Reviewer name" --note "Checked photo, stated date, community, classification and uncertainties."
+python -m wainet.manage review RECORD_ID --decision rejected --reviewer "Reviewer name" --note "Location is inconsistent; a corrected observation is needed."
+python -m wainet.manage export --out data/reviewed-observations.json
 ```
 
 Every review is appended to an audit log with an analysis snapshot. Approval requires completed analysis, a supplied photo date, a sufficiently sized non-duplicate photo, no flagged GPS inconsistency, and no AI flag of unrelated/conflicting/insufficient evidence. Community-only location is allowed, explicitly labelled. Original values are not silently corrected: reject and request a replacement when the evidence needs correction. Only approved records passing the checks appear in the curated export. A human-reviewed observation is still not a laboratory result.
@@ -127,8 +127,8 @@ Every review is appended to an audit log with an analysis snapshot. Approval req
 The server persists a local attention alert when a topic has **at least three different usable photos, at least two contributing registered accounts, and at least seven days of submitted reports**. Guest reports may contribute usable photos and reporting dates but cannot satisfy the two-account condition. Repeated images, low-resolution images, rejected reports and flagged location inconsistencies do not satisfy this trigger. Supporting a post does not trigger an alert. These thresholds are prototype heuristics, not validated predictions of severity or verified numbers of residents. Reporting span is not proof of continuous pollution.
 
 ```powershell
-python manage.py alerts
-python manage.py acknowledge ALERT_ID --operator "Reviewer name" --note "Evidence assigned for review."
+python -m wainet.manage alerts
+python -m wainet.manage acknowledge ALERT_ID --operator "Reviewer name" --note "Evidence assigned for review."
 ```
 
 Alerts and acknowledgements have an audit history. Additional different photos can reopen attention; an alert becoming inactive means it no longer meets the rule, not that pollution is resolved. No email, council report or emergency notification is sent.
@@ -138,7 +138,7 @@ Alerts and acknowledgements have an audit history. Additional different photos c
 Normal uploading does not give commercial-use permission. An unchecked, optional preference records explicit consent and the consent-text version. The licensed export separately requires this consent and human approval, aggregates by community/month/category, and suppresses groups smaller than five observations.
 
 ```powershell
-python manage.py export --licensed --out data/licensed-dataset-draft.json
+python -m wainet.manage export --licensed --out data/licensed-dataset-draft.json
 ```
 
 These exports contain no raw photos, original text, precise coordinates, record IDs or reviewer identities. Aggregation reduces exposure but is not a guarantee of anonymisation. There is no dataset store, payment integration, customer delivery or completed sale. Before commercial release, establish licensing terms, rights verification, withdrawal/deletion processes, customer purpose restrictions and an appropriate privacy review. Consent can currently be changed only by the local operator; there is no public consent-management account interface yet.
@@ -152,9 +152,9 @@ The wallet is now bound to the registered account. The interface lists New World
 An operator can configure an actual reward and import legitimately obtained voucher codes. Use the actual agreed denomination and point cost; the following placeholders are not a commercial offer:
 
 ```powershell
-python reward_admin.py configure REWARD_SLUG --brand "ISSUER" --title "ACTUAL VOUCHER TITLE" --points POINT_COST --value-label "ACTUAL DENOMINATION" --enable
-python reward_admin.py import REWARD_SLUG --file data/private-voucher-inventory.json --operator "Operator name"
-python reward_admin.py catalog
+python -m tools.reward_admin configure REWARD_SLUG --brand "ISSUER" --title "ACTUAL VOUCHER TITLE" --points POINT_COST --value-label "ACTUAL DENOMINATION" --enable
+python -m tools.reward_admin import REWARD_SLUG --file data/private-voucher-inventory.json --operator "Operator name"
+python -m tools.reward_admin catalog
 ```
 
 The private import file is a JSON array of objects with `code` and `expires_at` (an ISO timestamp with timezone or `null`). Keep it under the ignored `data/` directory, never in source control. Import commands do not log codes. A member request enters a pending queue without spending points or allocating stock. Administrator approval rechecks the balance and unexpired stock, atomically spends points and allocates one voucher. Retries cannot double-charge or double-issue. Rejection leaves the points untouched. Issued codes appear only under **My account → My vouchers** for the owning account; no email is sent. A later evidence-review reversal can leave a negative balance after points were spent, preventing further unaffordable redemption.

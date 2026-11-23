@@ -12,9 +12,9 @@ from urllib.request import Request, urlopen
 from urllib.parse import parse_qs, urlsplit
 from xml.sax.saxutils import escape, quoteattr
 
-import official_data
-import official_water
-from server import COMMUNITIES, Store, create_server
+from wainet import official_data
+from wainet import official_water
+from wainet.server import COMMUNITIES, Store, create_server
 
 
 NOW = datetime(2026, 9, 26, 12, 0, 0, tzinfo=timezone.utc)

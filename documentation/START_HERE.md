@@ -26,7 +26,7 @@ curated export. Guest uploads do not earn rewards.
 
 ## Administrator
 
-Use `python admin_manage.py --help` for a private administrator invitation. Do
+Use `python -m tools.admin_manage --help` for a private administrator invitation. Do
 not add a role field to ordinary registration. The administration page is
 http://localhost:8000/admin. Temporary administrator passwords must be changed
 before access. Review source evidence before approving. Rewards and brand names
@@ -38,10 +38,10 @@ are demonstrative until an operator supplies legitimate voucher stock.
 python -m unittest discover -s tests -v
 python -m pip install -r requirements-dev.txt
 python -m playwright install chromium
-python browser_smoke.py
+python -m tests.browser.browser_smoke
 ```
 
-`browser_smoke.py --channel chrome` can instead use an already installed Chrome.
+`python -m tests.browser.browser_smoke --channel chrome` can instead use an already installed Chrome.
 It launches a separate headless profile, creates disposable data and checks:
 registration, upload, persistence, mocked model processing, sign-out,
 administrator password setup, human review, JSON export and mobile layout.
@@ -51,9 +51,9 @@ It asserts no uncaught browser/server errors or missing application assets.
 ## Private backup and recovery
 
 ```powershell
-python storage_ops.py backup data/wainet.sqlite3 data/backups/wainet-2026-10-12.sqlite3
-python storage_ops.py verify data/backups/wainet-2026-10-12.sqlite3
-python storage_ops.py restore data/backups/wainet-2026-10-12.sqlite3 data/restored.sqlite3
+python -m tools.storage_ops backup data/wainet.sqlite3 data/backups/wainet-2026-10-12.sqlite3
+python -m tools.storage_ops verify data/backups/wainet-2026-10-12.sqlite3
+python -m tools.storage_ops restore data/backups/wainet-2026-10-12.sqlite3 data/restored.sqlite3
 ```
 
 Choose a new backup filename each time; existing files are never overwritten.
@@ -68,7 +68,7 @@ Do not place the key in browser JavaScript, GitHub files, logs or chat. Then use
 image you are permitted to send to the provider:
 
 ```powershell
-python live_check.py --image path/to/test-photo.jpg --confirm-live
+python -m tools.live_check --image path/to/test-photo.jpg --confirm-live
 ```
 
 This sends one image and description to the configured model and may incur API
@@ -82,8 +82,8 @@ connection alone is not evidence of classification quality or safe water.
 The public page never receives private uploads or API keys. To rebuild a package:
 
 ```powershell
-python seed_demo.py
-python build_presentation.py --out presentation
+python -m demo.seed_demo
+python -m demo.build_presentation --out presentation
 ```
 
 The builder verifies synthetic-only data and includes only listed presentation

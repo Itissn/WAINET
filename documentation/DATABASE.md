@@ -42,7 +42,7 @@ SUM(points_ledger.delta WHERE user_id = account)
 
 Member requests reserve neither points nor stock. Administrator approval uses a SQLite `BEGIN IMMEDIATE` transaction for the current balance check and voucher allocation. A unique request UUID makes a retry return the same result; one pending request per member/reward prevents duplicates. A voucher can be allocated only once; another account cannot use the same request UUID to retrieve it. Original reward price and value are preserved even if the catalog changes later. Insufficient points or unavailable stock leaves a request pending. Rejection spends no points. Existing fulfilled redemptions remain valid.
 
-Vouchers are delivered through the signed-in account's private rewards screen and `GET /api/rewards/mine`. The public catalog never returns voucher codes. An operator must configure a reward and import legitimately obtained inventory through `reward_admin.py` before redemption becomes available. The proposed retailer entries start disabled, with no assumed price, partnership, inventory or monetary value. The application does not issue retailer vouchers, send delivery email or verify a retailer code with the retailer.
+Vouchers are delivered through the signed-in account's private rewards screen and `GET /api/rewards/mine`. The public catalog never returns voucher codes. An operator must configure a reward and import legitimately obtained inventory through `tools/reward_admin.py` before redemption becomes available. The proposed retailer entries start disabled, with no assumed price, partnership, inventory or monetary value. The application does not issue retailer vouchers, send delivery email or verify a retailer code with the retailer.
 
 ## Sessions and local security
 
@@ -60,7 +60,7 @@ Exact opt-in location is retained privately in the database; public observation 
 
 The database file itself contains email addresses, password hashes, exact opt-in coordinates and unredeemed voucher codes. Anyone who can read that local file can access those records. Keep database files, backups, environment files and voucher import files outside public repositories and shared web folders. There is no database-at-rest encryption in this local build. Backups must preserve the database consistently, using SQLite backup facilities or a stopped server rather than copying an active database without its WAL state.
 
-Government exports remain a deliberate operator action through `manage.py`. Licensed aggregate exports include only eligible, human-reviewed, opted-in observations and omit small groups. No dataset sale, government delivery or external publication happens automatically.
+Government exports remain a deliberate operator action through `wainet/manage.py`. Licensed aggregate exports include only eligible, human-reviewed, opted-in observations and omit small groups. No dataset sale, government delivery or external publication happens automatically.
 
 ## Administrator access and research downloads
 
@@ -69,9 +69,9 @@ The administrator page at `/admin` uses the same account and session system. The
 The local database operator can grant access to an existing, explicitly named account:
 
 ```powershell
-python admin_manage.py grant administrator@example.com
-python admin_manage.py revoke administrator@example.com
-python admin_manage.py create
+python -m tools.admin_manage grant administrator@example.com
+python -m tools.admin_manage revoke administrator@example.com
+python -m tools.admin_manage create
 ```
 
 `create` asks for the email, public display name and password interactively, with the password hidden. It cannot reset an existing account. `--db PATH` selects a database and must precede the subcommand. The account must be exactly identified by its full email; the tool does not select the first account or promote accounts automatically.
@@ -79,7 +79,7 @@ python admin_manage.py create
 To let the intended owner choose a password, the local operator can instead write a private invitation file:
 
 ```powershell
-python admin_manage.py invite administrator@example.com --out data/admin-setup.json --origin https://your-site.example
+python -m tools.admin_manage invite administrator@example.com --out data/admin-setup.json --origin https://your-site.example
 ```
 
 The file is created exclusively with owner-only permissions where supported. It contains a setup URL with its token in the URL fragment, the invited email and expiry. The CLI prints only the file path, never the token or URL. The invitation expires in 24 hours, is usable once, and requires both the secret token and the invited email. Keep the JSON file private and out of published files and source control. Opening `/admin` and completing setup creates the new administrator account and consumes the token in one SQLite transaction. An existing account cannot have its password reset through this flow; use local `grant` instead.

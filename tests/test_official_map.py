@@ -9,9 +9,9 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-import official_data
-import official_water
-from server import Store, create_server
+from wainet import official_data
+from wainet import official_water
+from wainet.server import Store, create_server
 from tests.test_official_data import NOW, FeedOpener, feature
 
 

@@ -10,7 +10,7 @@ import threading
 import unittest
 from uuid import uuid4
 
-import rewards
+from wainet import rewards
 
 
 class TestStore:

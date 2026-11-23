@@ -2,11 +2,11 @@
 
 Turn community coastal observations into structured, traceable records that an operator can review for monitoring follow-up.
 
-## Why observation needs a review workflow
+[Explore the public demo](https://itissn.github.io/WAINET/demo.html) | [Review capacity study](analysis/README.md) | [Run the local app](documentation/START_HERE.md)
 
-A coastal photo and a short comment can flag a concern, but they may lack a trustworthy date or location, repeat another image, or leave the evidence open to interpretation. A photograph alone cannot establish water safety. Collecting more posts does not by itself create a dependable monitoring dataset.
+## Objective
 
-WAINET's objective is to **help an operator collect, check and review community observations before selecting records for follow-up or export**. Supporting monitoring prioritisation is the intended use; reductions in monitoring cost or environmental harm have not been measured.
+Give coastal monitoring teams a way to check a contributor's photo, date and location, inspect a model's suggested categories and record a decision before exporting an observation. A photo alone cannot establish water safety.
 
 ## From an observation to reviewable evidence
 
@@ -24,13 +24,17 @@ Photo + context → validation / quality flags → stored observation
 
 The local prototype implements uploads, persistence, analysis states, accounts and operator review. A separate public presentation contains **240 fictional observations** spanning duplicates, missing dates, failed analysis and review decisions. It makes the workflow inspectable without publishing private community records.
 
-![Actual WAINET synthetic demonstration](assets/coastal-demo.png)
+### How much review work can accumulate?
 
-In the 23 November 2026 review, **129 offline tests passed**. These checks exercise the software with controlled inputs; they do not measure real-model classification accuracy.
+A separate 30-day simulation draws arrival cases from the fictional dataset and applies the same workload to two review capacities. In the default scenario, 112 of 133 arrivals inherit a completed analysis status and join the queue. At two reviews per day the queue ends with 53 records. At four reviews per day it ends with six. These counts depend on the chosen arrival schedule and capacity assumptions.
 
-Evidence: [public demonstration](https://itissn.github.io/WAINET/), [dataset explorer](https://itissn.github.io/WAINET/demo.html), [tests](tests/), [database design](documentation/DATABASE.md) and [engineering decisions](documentation/ENGINEERING.md).
+![Simulated review backlog for two and four reviews per day](analysis/results/review-capacity.png)
 
-## What the demonstration does not establish
+[Simulation, inputs and source CSVs](analysis/README.md) | [Database design](documentation/DATABASE.md) | [Engineering decisions](documentation/ENGINEERING.md)
+
+The [test suite](tests/) includes 132 passing offline checks. The two browser checks also exercise the upload-to-export workflow and the read-only public presentation.
+
+## Field validation
 
 The public site is read-only and uses precomputed synthetic AI examples. The local backend can make real model calls when configured, but no live model calls were made in this review. Real-world utility would need field observations, expert review of classification and quality decisions, and measurement of the operator's review process. No water-safety, adoption, cost-saving or environmental-impact result is claimed.
 
@@ -53,18 +57,21 @@ Run the offline checks or rebuild the public presentation:
 
 ```bash
 python -m unittest discover -s tests -v
-python build_presentation.py --out docs
+python -m demo.seed_demo
+python -m demo.build_presentation --out presentation
 ```
 
 ## Repository guide
 
 | Location | Responsibility |
 |---|---|
-| Root Python modules | Backend, domain logic and command entry points |
-| `web/` | Working application HTML, JavaScript and CSS |
-| `tests/` | Offline regression tests |
-| `documentation/` | Setup, architecture, operations and learning guides |
-| `docs/` | Generated GitHub Pages presentation and synthetic assets |
-| `data/` | Local runtime databases and uploads; ignored by Git |
+| [wainet/](wainet/) | HTTP service, SQLite persistence, AI integration and human review |
+| [web/](web/) | Browser UI for contributors and operators |
+| [demo/](demo/) | Synthetic observation generator, read-only viewer and Pages packager |
+| [analysis/](analysis/) | Reproducible synthetic review-capacity study |
+| [tools/](tools/) | Account administration, backup and opt-in model checks |
+| [tests/](tests/) | Offline regression and browser acceptance checks |
+| [documentation/](documentation/) | Setup, engineering decisions and source attribution |
+| [docs/](docs/) | Generated public site and downloadable synthetic fixtures |
 
-The backend modules remain together to preserve their existing import structure. `docs/` is a deployment output, so technical guides live in `documentation/`.
+Start the application with `python server.py`. Use `python -m demo.seed_demo` to generate demo data, `python -m wainet.manage --help` for operator review and export, and `python -m tools.admin_manage --help` for administrator setup. Runtime databases, uploads and credentials belong in ignored local paths.

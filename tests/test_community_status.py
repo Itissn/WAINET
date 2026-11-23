@@ -12,10 +12,10 @@ from uuid import uuid4
 
 from PIL import Image
 
-from community_status import generate
-from demo_server import create_demo_server
-from manage import review
-from server import COMMUNITIES, Store, validate_observation, create_server
+from wainet.community_status import generate
+from demo.demo_server import create_demo_server
+from wainet.manage import review
+from wainet.server import COMMUNITIES, Store, validate_observation, create_server
 from tests.test_server import analysis, payload
 
 

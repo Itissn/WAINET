@@ -7,8 +7,8 @@ import unittest
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
-from server import ROOT, create_server
-from build_presentation import ASSETS
+from wainet.server import ROOT, create_server
+from demo.build_presentation import ASSETS
 
 
 class Assets(HTMLParser):

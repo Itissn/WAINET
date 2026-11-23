@@ -10,7 +10,7 @@ Open `index.html` through a web server to explore the coastal map and community 
 
 The complete project keeps its Python backend and editable source at the repository root, and the generated static presentation in `docs/`.
 
-1. Build the presentation with `python build_presentation.py --out docs` and commit the generated `docs/` directory with the project source. Keep local databases, `.env`, private data and voucher stock out of the repository.
+1. Build the presentation with `python -m demo.build_presentation --out docs` and commit the generated `docs/` directory with the project source. Keep local databases, `.env`, private data and voucher stock out of the repository.
 2. Open the repository's **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and the **/docs** folder, then save.
 3. Open the site URL shown by GitHub after deployment. Its map, dataset explorer and simulated analysis examples work below the repository path.
 
@@ -39,9 +39,9 @@ Uploads, registration, sign-in, AI requests, actual rewards and database writes 
 From `C:\SDG14`, run:
 
 ```powershell
-& 'C:\LSVRP Program\Anaconda\python.exe' seed_demo.py
-& 'C:\LSVRP Program\Anaconda\python.exe' official_data.py --refresh-snapshot
-& 'C:\LSVRP Program\Anaconda\python.exe' build_presentation.py
+& 'C:\LSVRP Program\Anaconda\python.exe' demo/seed_demo.py
+& 'C:\LSVRP Program\Anaconda\python.exe' wainet/official_data.py --refresh-snapshot
+& 'C:\LSVRP Program\Anaconda\python.exe' demo/build_presentation.py
 ```
 
 The builder produces `presentation/` and `presentation.zip` from an explicit list of static assets and the marked demonstration database. For the complete project's Pages site, add `--out docs` to generate `docs/` and `docs.zip` instead. It refuses unrelated nonempty output folders. To preview the standalone generated package locally, run:

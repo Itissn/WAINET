@@ -18,7 +18,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def run(channel=None, url=None):
     server = None
     if not url:
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(Path(__file__).parent / "docs")))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(Path(__file__).resolve().parents[2] / "docs")))
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         url = f"http://127.0.0.1:{server.server_port}/"

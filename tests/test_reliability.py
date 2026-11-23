@@ -11,11 +11,11 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import UUID
 
-from ai_transport import AnalysisFailure, MAX_RESPONSE_BYTES, structured_response
-from server import Store, analyze, create_server, process_next, validate_observation
-from manage import export_records
+from wainet.ai_transport import AnalysisFailure, MAX_RESPONSE_BYTES, structured_response
+from wainet.server import Store, analyze, create_server, process_next, validate_observation
+from wainet.manage import export_records
 from tests.test_server import analysis, payload
-import telemetry
+from wainet import telemetry
 
 
 def envelope(result=None, **changes):

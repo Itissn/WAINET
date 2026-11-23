@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-import rewards
+from wainet import rewards
 
 FEEDBACK_CATEGORIES = {'general', 'bug', 'suggestion', 'data_quality', 'reward'}
 FEEDBACK_STATUSES = {'pending', 'in_progress', 'resolved', 'dismissed'}

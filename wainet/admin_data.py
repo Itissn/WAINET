@@ -42,7 +42,7 @@ def _where(filters):
 
 def dataset_payload(store, filters=None):
     # Local import avoids a module cycle: manage imports Store from server.
-    from manage import export_blocks
+    from wainet.manage import export_blocks
 
     filters = filters or {"community": "", "review": "", "status": ""}
     where, parameters = _where(filters)

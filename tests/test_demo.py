@@ -9,11 +9,11 @@ from unittest.mock import Mock
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from manage import export_records
-from server import ROOT, Store, process_next
-from seed_demo import generate_demo
-from demo_server import create_demo_server
-from build_presentation import build_presentation
+from wainet.manage import export_records
+from wainet.server import ROOT, Store, process_next
+from demo.seed_demo import generate_demo
+from demo.demo_server import create_demo_server
+from demo.build_presentation import build_presentation
 
 
 class DemoTests(unittest.TestCase):

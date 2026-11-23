@@ -12,9 +12,9 @@ from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from uuid import uuid4
 
-from manage import review
-from accounts import register
-from server import Store, create_server, process_next, validate_observation
+from wainet.manage import review
+from wainet.accounts import register
+from wainet.server import Store, create_server, process_next, validate_observation
 from tests.test_server import analysis, payload
 
 

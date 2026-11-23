@@ -4,7 +4,7 @@
 No real-model accuracy score is claimed. Do not turn scripted demonstration
 outputs into a supposed evaluation result.
 
-Use `live_check.py` for one authorised provider call at a time. Record model,
+Use `tools/live_check.py` for one authorised provider call at a time. Record model,
 prompt/schema version, date, input provenance, latency, expected behaviour,
 actual output, human judgement and any failure. Obtain permission for real photos;
 avoid identifying people, vehicle plates and precise private locations.

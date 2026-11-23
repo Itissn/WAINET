@@ -28,7 +28,7 @@ by the model. See [README](../README.md), [DATABASE](DATABASE.md) and [SOURCES](
 
 | Concern | Implementation | Evidence |
 | --- | --- | --- |
-| Oversized or malformed provider response | `ai_transport.py`: 256 KiB response cap, envelope/type checks, JSON parsing; `server.analyze`: domain validation | `TransportTests` |
+| Oversized or malformed provider response | `wainet/ai_transport.py`: 256 KiB response cap, envelope/type checks, JSON parsing; `server.analyze`: domain validation | `TransportTests` |
 | Timeouts, refusal, rate limits and other failures | Fixed safe categories; one provider attempt; preserve evidence and withhold analysis | `TransportTests`, `WorkerFailureTests` |
 | Request troubleshooting without logging personal data | Server-generated `X-Request-ID`, allowlisted route labels, method/status/duration | `RequestTraceTests` |
 | Storage unavailable during health check | Safe HTTP 503 JSON response rather than an aborted request | `RequestTraceTests` |
@@ -59,8 +59,8 @@ responses in these tests are mocked. Passing these tests proves the tested
 software behaviours, **not model accuracy or prompt-injection resistance**.
 The reliability baseline passed GitHub CI on Python 3.11 and 3.12. Subsequent
 changes must pass their own checks; consult the repository's latest Actions run.
-`browser_smoke.py` also verifies the complete account/upload/admin-review/export
-journey against a temporary server. `presentation_smoke.py` checks the actual
+`tests/browser/browser_smoke.py` also verifies the complete account/upload/admin-review/export
+journey against a temporary server. `tests/browser/presentation_smoke.py` checks the actual
 packaged read-only website. Both use headless Chromium; see START_HERE.md.
 
 ## Trace a local HTTP request
@@ -117,7 +117,7 @@ separate feature with dated trusted sources, citations, abstention and evaluatio
 4. Add operational alerts, scheduled private backups, retention/deletion controls,
    secrets management and account recovery before real public usage.
    A local backup/restore command and recovery regression test now exist in
-   `storage_ops.py` and `test_storage_ops.py`; off-site operation still needs setup.
+   `tools/storage_ops.py` and `test_storage_ops.py`; off-site operation still needs setup.
 5. For a regulated enterprise, assess SSO, fine-grained authorization, data
    residency, security review and audit requirements with that organisation.
 

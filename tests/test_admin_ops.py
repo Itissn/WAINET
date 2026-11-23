@@ -8,8 +8,8 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
-import rewards
-from server import create_server, validate_observation
+from wainet import rewards
+from wainet.server import create_server, validate_observation
 from tests.test_accounts import PASSWORD
 from tests.test_admin import AdminBrowser
 from tests.test_server import payload

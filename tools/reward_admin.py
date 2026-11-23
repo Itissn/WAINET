@@ -4,12 +4,12 @@ import json
 from pathlib import Path
 import sqlite3
 
-import rewards
+from wainet import rewards
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db", default=str(Path(__file__).resolve().parent / "data" / "wainet.sqlite3"))
+    parser.add_argument("--db", default=str(Path(__file__).resolve().parents[1] / "data" / "wainet.sqlite3"))
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("catalog", help="Show public availability, without voucher codes.")
     configure = commands.add_parser("configure", help="Set an explicit operator-approved points cost and voucher value.")
@@ -26,7 +26,7 @@ def main():
     args = parser.parse_args()
     try:
         # Imported here to keep the rewards module independent of the HTTP server.
-        from server import Store
+        from wainet.server import Store
         store = Store(args.db)
         rewards.initialize_rewards(store)
         if args.command == "catalog":

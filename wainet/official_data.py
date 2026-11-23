@@ -12,7 +12,7 @@ import threading
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit
 
-import official_water
+from wainet import official_water
 
 GEONET_URL = "https://api.geonet.org.nz/quake?MMI=3"
 CACHE_TTL_SECONDS = 15 * 60
@@ -55,7 +55,7 @@ def _now(value):
 
 
 def _communities():
-    from server import COMMUNITY_POINTS
+    from wainet.server import COMMUNITY_POINTS
     return COMMUNITY_POINTS
 
 
@@ -306,7 +306,7 @@ def main():
     if not args.refresh_snapshot:
         parser.print_help()
         return
-    from server import ROOT, Store
+    from wainet.server import ROOT, Store
 
     directory = (ROOT / "data" / "official").resolve()
     directory.mkdir(parents=True, exist_ok=True)

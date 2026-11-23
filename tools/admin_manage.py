@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 from urllib.parse import quote
 
-import accounts
-from server import ROOT, Store, configured_public_origin, load_config
+from wainet import accounts
+from wainet.server import ROOT, Store, configured_public_origin, load_config
 
 
 def change_role(store, email, role):

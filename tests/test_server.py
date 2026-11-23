@@ -10,9 +10,9 @@ from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from uuid import uuid4
 from PIL import Image
-from server import Store, analyze, create_server, process_next, validate_analysis, validate_observation
-from manage import export_records, review
-from accounts import register
+from wainet.server import Store, analyze, create_server, process_next, validate_analysis, validate_observation
+from wainet.manage import export_records, review
+from wainet.accounts import register
 
 
 def payload(**changes):

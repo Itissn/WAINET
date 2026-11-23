@@ -18,12 +18,12 @@ from urllib.request import Request
 
 from PIL import Image
 
-import accounts
-from demo_server import DemoHandler
+from wainet import accounts
+from demo.demo_server import DemoHandler
 from http.server import ThreadingHTTPServer
-from manage import export_records, review
-from rewards import configure_reward, import_inventory
-from server import ROOT, create_server, process_next, validate_observation
+from wainet.manage import export_records, review
+from wainet.rewards import configure_reward, import_inventory
+from wainet.server import ROOT, create_server, process_next, validate_observation
 from tests.test_accounts import Browser, PASSWORD
 from tests.test_server import analysis, payload
 
@@ -227,7 +227,7 @@ class AdminTests(unittest.TestCase):
 
     def test_role_cli_grants_and_revokes_only_existing_accounts(self):
         self.register()
-        command = [sys.executable, str(ROOT / 'admin_manage.py'), '--db', str(self.path)]
+        command = [sys.executable, '-m', 'tools.admin_manage', '--db', str(self.path)]
         granted = subprocess.run(command + ['grant', '  REVIEWER@EXAMPLE.TEST  '], capture_output=True, text=True, timeout=20)
         self.assertEqual(granted.returncode, 0, granted.stderr)
         self.assertNotIn(PASSWORD, granted.stdout + granted.stderr)
@@ -342,7 +342,7 @@ class AdminTests(unittest.TestCase):
 
     def test_invitation_cli_writes_secret_only_to_new_private_file(self):
         output = Path(self.temp.name) / 'private-admin-invitation.json'
-        command = [sys.executable, str(ROOT / 'admin_manage.py'), '--db', str(self.path), 'invite',
+        command = [sys.executable, '-m', 'tools.admin_manage', '--db', str(self.path), 'invite',
                    'cli-admin@example.test', '--out', str(output), '--origin', 'https://wainet.example.test']
         result = subprocess.run(command, capture_output=True, text=True, timeout=20)
         self.assertEqual(result.returncode, 0, result.stderr)

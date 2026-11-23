@@ -9,7 +9,7 @@
 
 ## 这次具体改了什么
 
-1. 把模型响应处理提取到 `ai_transport.py`，限制读取大小，检查响应格式，
+1. 把模型响应处理提取到 `wainet/ai_transport.py`，限制读取大小，检查响应格式，
    区分超时、限流、拒答、认证失败、服务不可用等情况。
 2. 保留原始照片和描述；AI 失败不产生有效分析，也不能进入获准导出数据。
    人工审核原本就存在，这次补充了针对故障场景的回归验证。
@@ -49,7 +49,7 @@ infrastructure before releasing it as a live service.”
 
 第一天：约 6 小时。
 
-- 1.5 小时：读 `server.analyze`、`process_next`、`ai_transport.py`，画出数据流程。
+- 1.5 小时：读 `server.analyze`、`process_next`、`wainet/ai_transport.py`，画出数据流程。
 - 1.5 小时：运行 `python -m unittest tests.test_reliability -v`，逐项解释故障场景。
 - 1 小时：启动本地服务，调用 `/api/health`，找到响应与日志中的相同请求编号。
 - 1 小时：读既有权限和人工审核测试，解释为什么 AI 输出不能直接发布。

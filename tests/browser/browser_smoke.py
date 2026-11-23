@@ -1,7 +1,7 @@
 """Real browser acceptance checks, isolated data and mocked AI. No paid calls.
 
-python browser_smoke.py --channel chrome
-CI: python -m playwright install --with-deps chromium; python browser_smoke.py
+python -m tests.browser.browser_smoke --channel chrome
+CI: python -m playwright install --with-deps chromium; python -m tests.browser.browser_smoke
 """
 import argparse
 import json
@@ -15,11 +15,11 @@ from unittest.mock import patch
 
 from playwright.sync_api import sync_playwright, expect
 from PIL import Image
-from server import create_server, process_next
+from wainet.server import create_server, process_next
 from tests.test_server import analysis
-import official_data
-import accounts
-from manage import export_records
+from wainet import official_data
+from wainet import accounts
+from wainet.manage import export_records
 
 
 def run(channel=None, screenshot=None):

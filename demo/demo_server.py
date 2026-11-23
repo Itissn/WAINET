@@ -7,9 +7,9 @@ import sqlite3
 from http.server import ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-from server import Handler, ROOT, Store
-import community_status
-import official_data
+from wainet.server import Handler, ROOT, Store
+from wainet import community_status
+from wainet import official_data
 
 DEMO_KIND = 'synthetic-demo-v1'
 DEFAULT_DB = ROOT / 'data' / 'demo' / 'wainet-demo.sqlite3'

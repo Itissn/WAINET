@@ -8,14 +8,15 @@ from pathlib import Path
 import time
 from uuid import uuid4
 
-from server import ROOT, MAX_IMAGE, COMMUNITIES, PROMPT_VERSION, SCHEMA_VERSION, analyze, load_config, validate_observation
-from ai_transport import AnalysisFailure
+from wainet.server import ROOT, MAX_IMAGE, COMMUNITIES, PROMPT_VERSION, SCHEMA_VERSION, analyze, load_config, validate_observation
+from wainet.ai_transport import AnalysisFailure
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", type=Path, required=True)
-    parser.add_argument("--community", choices=sorted(COMMUNITIES), default="Lyall Bay")
+    parser.add_argument("--community", choices=sorted(COMMUNITIES), metavar="NAME", default="Lyall Bay",
+                        help="Coastal community name from the application map (default: Lyall Bay).")
     parser.add_argument("--description", default="A test observation; do not infer water safety.")
     parser.add_argument("--confirm-live", action="store_true", help="Send this image and description to OpenAI; may incur API charges.")
     args = parser.parse_args()

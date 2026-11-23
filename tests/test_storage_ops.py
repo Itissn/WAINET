@@ -2,9 +2,9 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from server import Store, validate_observation
+from wainet.server import Store, validate_observation
 from tests.test_server import payload
-from storage_ops import copy_database, verify, ROOT
+from tools.storage_ops import copy_database, verify, ROOT
 
 
 class RecoveryTests(unittest.TestCase):

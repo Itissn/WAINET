@@ -1,7 +1,7 @@
 """Generate isolated, explicitly synthetic WAINET demonstration data.
 
 This program never calls an AI provider, writes the live database, or creates
-real rewards. Run ``python seed_demo.py`` and browse the separate demo server.
+real rewards. Run ``python -m demo.seed_demo`` and browse the separate demo server.
 """
 import argparse
 import base64
@@ -19,8 +19,8 @@ from uuid import NAMESPACE_URL, uuid5
 
 from PIL import Image, ImageDraw, ImageFont
 
-import manage
-from server import ROOT, COMMUNITY_POINTS, Store, validate_analysis, validate_observation
+from wainet import manage
+from wainet.server import ROOT, COMMUNITY_POINTS, Store, validate_analysis, validate_observation
 
 
 DATASET_KIND = "synthetic-demo-v1"
@@ -378,11 +378,11 @@ Files:
 - `summary.json`: counts and scenario coverage.
 - `CODEBOOK.md`: field definitions and interpretation rules.
 
-Run `python seed_demo.py` in the project directory to regenerate exports. Repeated runs preserve
+Run `python -m demo.seed_demo` in the project directory to regenerate exports. Repeated runs preserve
 the same IDs and do not append records. The generator only accepts an explicitly marked demo
 directory inside `data/demo` or `data/demo-*`. It does not modify `data/wainet.sqlite3`.
 
-For the separate local demonstration viewer, run `python demo_server.py` from the project root.
+For the separate local demonstration viewer, run `python -m demo.demo_server` from the project root.
 No real API keys, AI requests, user passwords, login sessions or vouchers are created.
 The schematic watermarked images are test fixtures, not photographs or pollution evidence.
 Guest uploads waive rewards permanently; only eligible, simulated approved account records

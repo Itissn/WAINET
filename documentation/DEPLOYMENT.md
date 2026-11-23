@@ -32,7 +32,7 @@ Sources: [Render pricing](https://render.com/pricing),
    administrator or account with that email already exists. It never resets an
    existing account. The administrator must change the temporary password on
    first login. Remove the bootstrap environment values after setup.
-4. Alternatively, use `admin_manage.py invite` through the operator shell and
+4. Alternatively, use `python -m tools.admin_manage invite` through the operator shell and
    deliver its private setup URL directly to the administrator.
 5. Set `OPENAI_API_KEY` privately only when live AI analysis is wanted. With no
    key, original uploads are saved as awaiting analysis; no analysis is fabricated.

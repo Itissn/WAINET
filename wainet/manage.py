@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from server import ROOT, Store, now, POINTS_PER_APPROVED_OBSERVATION
+from wainet.server import ROOT, Store, now, POINTS_PER_APPROVED_OBSERVATION
 
 
 def export_blocks(row):

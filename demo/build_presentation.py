@@ -9,10 +9,10 @@ from pathlib import Path, PurePosixPath
 import re
 import zipfile
 
-from demo_server import DEFAULT_DB, dataset_payload, validate_demo_database
-from server import ROOT, Store
-import official_data
-from server import COMMUNITIES
+from demo.demo_server import DEFAULT_DB, dataset_payload, validate_demo_database
+from wainet.server import ROOT, Store
+from wainet import official_data
+from wainet.server import COMMUNITIES
 
 PACKAGE_KIND = 'wainet-static-synthetic-v1'
 MARKER = '.wainet-presentation.json'

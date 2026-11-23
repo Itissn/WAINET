@@ -16,3 +16,4 @@ __pycache__/
 presentation/
 presentation-*/
 .publish/
+/analysis/results-local/

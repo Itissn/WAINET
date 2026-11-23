@@ -24,8 +24,8 @@ def _is_synthetic(row):
 
 def generate(store, now=None, synthetic=False):
     """Real signals always use current time; explicitly synthetic previews use dataset time."""
-    from manage import export_blocks
-    from server import COMMUNITIES
+    from wainet.manage import export_blocks
+    from wainet.server import COMMUNITIES
 
     current = datetime.now(timezone.utc) if now is None else _timestamp(now)
     if current is None:
