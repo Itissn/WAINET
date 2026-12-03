@@ -63,26 +63,27 @@
       </dl>
       <p id="insights-status" class="insights-note" role="status">Loading the fictional reports…</p>
       <ul id="insights-bars" class="insights-bars" aria-label="Report counts"></ul>
-      <a class="insights-link" href="demo.html">Open the full demonstration explorer &rarr;</a>
+      <div class="insights-links">
+        <a class="insights-link" href="demo.html">Open the full demonstration explorer &rarr;</a>
+        <a class="insights-link" href="#experiment-results">View experiment results &darr;</a>
+      </div>
       <noscript><p class="insights-note">Enable JavaScript to filter the demonstration chart.</p></noscript>
     </div>
 
-    <article class="capacity-study" aria-labelledby="capacity-study-title">
+    <article id="experiment-results" class="capacity-study" aria-labelledby="capacity-study-title">
       <div class="capacity-copy">
         <span class="insights-source">Separate 30-day simulation</span>
-        <h3 id="capacity-study-title">What happens when reports arrive faster than they can be reviewed?</h3>
-        <p>Of 133 simulated arrivals, 112 entered human review. Both scenarios used the same arrivals and differed only in daily review capacity.</p>
-        <dl class="capacity-outcomes">
-          <div><dt>2 reviews per day</dt><dd>53 <small>reports waiting on day 30</small></dd></div>
-          <div><dt>4 reviews per day</dt><dd>6 <small>reports waiting on day 30</small></dd></div>
-        </dl>
-        <a class="insights-link" href="downloads/review-capacity.csv">Download the simulation CSV &darr;</a>
+        <h3 id="capacity-study-title">Experiment results</h3>
+        <p>Of 133 simulated arrivals, 112 entered human review. On day 30, 53 records were still waiting at two reviews per day, compared with six at four reviews per day.</p>
       </div>
       <figure class="capacity-figure">
-        <img src="assets/review-capacity.png" width="1600" height="928" loading="lazy"
-             alt="Thirty simulated days of review backlog. At two reviews per day the queue ends with 53 open reports, versus six at four reviews per day.">
-        <figcaption>Records waiting at the end of each simulated day.</figcaption>
+        <a href="assets/wainet-linkedin-results.png">
+          <img src="assets/wainet-linkedin-results.png" width="1600" height="1000" loading="lazy"
+               alt="WAINET results poster comparing the review queues under two daily capacities. The poster also records 132 offline tests and 240 observations from an earlier demo.">
+        </a>
+        <figcaption>The poster’s 240 observations come from an earlier demo dataset. Select the image to open it at full size.</figcaption>
       </figure>
+      <a class="insights-link" href="downloads/review-capacity.csv">Download the simulation CSV &darr;</a>
     </article>
   </section>
 </div>

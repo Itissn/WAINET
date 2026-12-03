@@ -348,7 +348,7 @@ function applyCommunityRoute() {
   focusedConcern=null;
   document.title=c?`${c.name} community — WAINET`:'WAINET — Wellington coast';
   render();
-  const showcase = ['#project-workflow', '#data-analysis'].includes(location.hash) ?
+  const showcase = ['#project-workflow', '#data-analysis', '#experiment-results'].includes(location.hash) ?
     document.getElementById(location.hash.slice(1)) : null;
   if(showcase) showcase.scrollIntoView();
   else window.scrollTo({top:0,behavior:'instant'});

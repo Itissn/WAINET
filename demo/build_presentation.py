@@ -22,6 +22,7 @@ HOMEPAGE_ASSETS = {
     'project-insights.css': 'web/project-insights.css',
     'project-insights.js': 'web/project-insights.js',
     'assets/wainet-observation-workflow.png': 'web/assets/wainet-observation-workflow.png',
+    'assets/wainet-linkedin-results.png': 'web/assets/wainet-linkedin-results.png',
     'assets/review-capacity.png': 'analysis/results/review-capacity.png',
     'downloads/review-capacity.csv': 'analysis/results/daily_queue.csv',
 }

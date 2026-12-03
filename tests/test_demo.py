@@ -233,9 +233,10 @@ class DemoTests(unittest.TestCase):
             self.assertIn('SYNTHETIC DEMO', index)
             self.assertIn('id="project-workflow"', index)
             self.assertIn('id="data-analysis"', index)
+            self.assertIn('id="experiment-results"', index)
             self.assertLess(index.index('src="static_demo.js"'), index.index('src="project-insights.js"'))
             self.assertIn(b'wainetDemoApi', package.read('project-insights.js'))
-            for name in ('assets/wainet-observation-workflow.png', 'assets/review-capacity.png'):
+            for name in ('assets/wainet-observation-workflow.png', 'assets/wainet-linkedin-results.png'):
                 self.assertTrue(package.read(name).startswith(bytes.fromhex('89504e470d0a1a0a')))
                 self.assertIn(name, index)
             self.assertIn('downloads/review-capacity.csv', index)
