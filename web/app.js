@@ -347,7 +347,11 @@ function applyCommunityRoute() {
   filter='all'; document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('selected',b.dataset.filter==='all'));
   focusedConcern=null;
   document.title=c?`${c.name} community — WAINET`:'WAINET — Wellington coast';
-  render(); window.scrollTo({top:0,behavior:'instant'});
+  render();
+  const showcase = ['#project-workflow', '#data-analysis'].includes(location.hash) ?
+    document.getElementById(location.hash.slice(1)) : null;
+  if(showcase) showcase.scrollIntoView();
+  else window.scrollTo({top:0,behavior:'instant'});
   loadOfficialData(c?.name);
   if(!c && coastMap)requestAnimationFrame(fitCoastalMap);
   if(c)refreshPosts();

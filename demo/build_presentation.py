@@ -18,6 +18,13 @@ PACKAGE_KIND = 'wainet-static-synthetic-v1'
 MARKER = '.wainet-presentation.json'
 ASSETS = ('app.js', 'styles.css', 'map.css', 'account.css', 'demo.js', 'demo.css', 'static_demo.js',
           'community_activity.js', 'community_activity.css', 'community-highlights.css', 'responsive.css')
+HOMEPAGE_ASSETS = {
+    'project-insights.css': 'web/project-insights.css',
+    'project-insights.js': 'web/project-insights.js',
+    'assets/wainet-observation-workflow.png': 'web/assets/wainet-observation-workflow.png',
+    'assets/review-capacity.png': 'analysis/results/review-capacity.png',
+    'downloads/review-capacity.csv': 'analysis/results/daily_queue.csv',
+}
 FORBIDDEN_KEYS = {'password', 'password_hash', 'token_hash', 'csrf_token', 'csrfToken', 'voucher_code', 'api_key', 'email', 'image'}
 
 
@@ -69,6 +76,33 @@ def source_text(filename):
     return path.read_text(encoding='utf-8')
 
 
+def add_public_homepage(plan):
+    main = source_text('index.html')
+    if 'window.wainetDemoApi' not in plan['app.js'].decode('utf-8'):
+        raise ValueError('The application does not yet support the static demonstration adapter.')
+    main = main.replace('<script src="app.js" defer></script>',
+                        '<script src="static_demo.js" defer></script><script src="app.js" defer></script>')
+    main = main.replace('</head>', '<link rel="stylesheet" href="demo.css">'
+                        '<link rel="stylesheet" href="project-insights.css">'
+                        '<script src="project-insights.js" defer></script></head>')
+    banner = ('<div class="synthetic-banner"><strong>SYNTHETIC DEMO &middot; READ ONLY</strong>'
+              '<span>Fictional community posts. Official source snapshots are labelled separately. No uploads.</span>'
+              '<a href="#project-workflow">How it works &darr;</a>'
+              '<a href="#data-analysis">Data analysis &darr;</a>'
+              '<a href="demo.html">Explore the dataset &nearr;</a></div>')
+    anchor = '    <div class="community-return section"'
+    if '<body>' not in main or main.count(anchor) != 1:
+        raise ValueError('The community page could not be prepared for presentation.')
+    main = main.replace('<body>', '<body class="demo-preview">' + banner, 1)
+    main = main.replace(anchor, source_text('project-showcase.html') + anchor, 1)
+    plan['index.html'] = main.encode('utf-8')
+    for destination, relative_source in HOMEPAGE_ASSETS.items():
+        source = ROOT / relative_source
+        if source.is_symlink():
+            raise ValueError('Presentation assets must be ordinary workspace files.')
+        plan[destination] = source.read_bytes()
+
+
 def official_snapshot():
     source = ROOT / 'data' / 'official' / 'official-snapshot.json'
     if source.is_symlink():
@@ -102,18 +136,7 @@ def build_presentation(output_dir=ROOT / 'presentation', db_path=DEFAULT_DB):
         raise ValueError('Every published record must be explicitly synthetic.')
     reject_private_fields(payload)
     plan = {name: source_text(name).encode('utf-8') for name in ASSETS}
-    main = source_text('index.html')
-    if 'window.wainetDemoApi' not in plan['app.js'].decode('utf-8'):
-        raise ValueError('The application does not yet support the static demonstration adapter.')
-    main = main.replace('<script src="app.js" defer></script>', '<script src="static_demo.js" defer></script><script src="app.js" defer></script>')
-    main = main.replace('</head>', '<link rel="stylesheet" href="demo.css"></head>')
-    banner = ('<div class="synthetic-banner"><strong>SYNTHETIC DEMO &middot; READ ONLY</strong>'
-              '<span>Fictional community posts. Official source snapshots are labelled separately. No uploads.</span>'
-              '<a href="demo.html">Explore the dataset &nearr;</a></div>')
-    if '<body>' not in main:
-        raise ValueError('The community page body could not be prepared for presentation.')
-    main = main.replace('<body>', '<body class="demo-preview">' + banner, 1)
-    plan['index.html'] = main.encode('utf-8')
+    add_public_homepage(plan)
     explorer = source_text('demo.html')
     explorer = re.sub(r'<body([^>]*)>', r'<body\1 data-demo-source="data/preview.json">', explorer, count=1)
     explorer = explorer.replace('href="/"', 'href="index.html"').replace('href="/demo-data"', 'href="demo.html"')

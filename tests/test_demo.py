@@ -231,6 +231,16 @@ class DemoTests(unittest.TestCase):
             index = package.read('index.html').decode()
             self.assertLess(index.index('src="static_demo.js"'), index.index('src="app.js"'))
             self.assertIn('SYNTHETIC DEMO', index)
+            self.assertIn('id="project-workflow"', index)
+            self.assertIn('id="data-analysis"', index)
+            self.assertLess(index.index('src="static_demo.js"'), index.index('src="project-insights.js"'))
+            self.assertIn(b'wainetDemoApi', package.read('project-insights.js'))
+            for name in ('assets/wainet-observation-workflow.png', 'assets/review-capacity.png'):
+                self.assertTrue(package.read(name).startswith(bytes.fromhex('89504e470d0a1a0a')))
+                self.assertIn(name, index)
+            self.assertIn('downloads/review-capacity.csv', index)
+            self.assertEqual(package.read('downloads/review-capacity.csv'),
+                             (ROOT / 'analysis' / 'results' / 'daily_queue.csv').read_bytes())
             explorer = package.read('demo.html').decode()
             self.assertIn('data-demo-source="data/preview.json"', explorer)
             self.assertNotIn('href="/"', explorer)

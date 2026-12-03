@@ -1,0 +1,67 @@
+<div class="project-showcase section">
+  <section id="project-workflow" aria-labelledby="project-workflow-title">
+    <div class="showcase-heading">
+      <h2 id="project-workflow-title">From coastal reports to shared data</h2>
+      <p>WAINET brings residents’ photos and observations together so communities can see what neighbours are reporting and monitoring teams can plan follow-up. In the local app, an optional AI model suggests categories and flags uncertainty. Reviewers check the evidence before approving a record.</p>
+    </div>
+    <figure class="workflow-figure">
+      <a href="assets/wainet-observation-workflow.png">
+        <img src="assets/wainet-observation-workflow.png" width="1600" height="1000" loading="lazy"
+             alt="WAINET workflow: capture a coastal photo and context, check for data-quality issues, suggest categories with optional AI, and record a human review decision.">
+      </a>
+      <figcaption>Open the workflow image at full size.</figcaption>
+    </figure>
+  </section>
+
+  <section id="data-analysis" aria-labelledby="data-analysis-title">
+    <div class="showcase-heading">
+      <h2 id="data-analysis-title">Data analysis</h2>
+      <p>Explore the fictional community reports by location, upload week and suggested concern.</p>
+    </div>
+    <div class="insights-dashboard">
+      <div class="insights-dashboard-header">
+        <h3>Community reporting dashboard</h3>
+        <span class="insights-source">Synthetic demo data</span>
+      </div>
+      <div class="insights-controls">
+        <label for="insights-community">Community
+          <select id="insights-community" disabled><option value="all">All communities</option></select>
+        </label>
+        <label for="insights-view">Group reports by
+          <select id="insights-view" disabled>
+            <option value="community">Community</option>
+            <option value="week">Upload week</option>
+            <option value="category">Suggested concern</option>
+          </select>
+        </label>
+      </div>
+      <dl class="insights-kpis" aria-label="Selected demonstration reports">
+        <div><dt>Reports</dt><dd id="insights-total">—</dd></div>
+        <div><dt>Analysis completed</dt><dd id="insights-analysed">—</dd></div>
+        <div><dt>Approved in review</dt><dd id="insights-approved">—</dd></div>
+      </dl>
+      <p id="insights-status" class="insights-note" role="status">Loading the fictional reports…</p>
+      <ul id="insights-bars" class="insights-bars" aria-label="Report counts"></ul>
+      <a class="insights-link" href="demo.html">Open the full demonstration explorer &rarr;</a>
+      <noscript><p class="insights-note">Enable JavaScript to filter the demonstration chart.</p></noscript>
+    </div>
+
+    <article class="capacity-study" aria-labelledby="capacity-study-title">
+      <div class="capacity-copy">
+        <span class="insights-source">Separate 30-day simulation</span>
+        <h3 id="capacity-study-title">What happens when reports arrive faster than they can be reviewed?</h3>
+        <p>Of 133 simulated arrivals, 112 entered human review. Both scenarios used the same arrivals and differed only in daily review capacity.</p>
+        <dl class="capacity-outcomes">
+          <div><dt>2 reviews per day</dt><dd>53 <small>reports waiting on day 30</small></dd></div>
+          <div><dt>4 reviews per day</dt><dd>6 <small>reports waiting on day 30</small></dd></div>
+        </dl>
+        <a class="insights-link" href="downloads/review-capacity.csv">Download the simulation CSV &darr;</a>
+      </div>
+      <figure class="capacity-figure">
+        <img src="assets/review-capacity.png" width="1600" height="928" loading="lazy"
+             alt="Thirty simulated days of review backlog. At two reviews per day the queue ends with 53 open reports, versus six at four reviews per day.">
+        <figcaption>Records waiting at the end of each simulated day.</figcaption>
+      </figure>
+    </article>
+  </section>
+</div>
